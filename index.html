@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>brain blast</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>brain blast</h1>
+  <p class="subtitle">tiny creatures with tiny brains, figuring things out</p>
+  <div class="controls">
+    <div class="mode-toggle">
+      <button id="btn-sandbox" class="active">watch</button>
+      <button id="btn-arena">evolve</button>
+    </div>
+    <button id="btn-pause">pause</button>
+    <button id="btn-reset">reset</button>
+    <button id="btn-speed">speed: 1x</button>
+  </div>
+
+  <!-- Arena controls (hidden in sandbox mode) -->
+  <div id="arena-controls" class="arena-controls hidden">
+    <div class="arena-row">
+      <span id="arena-gen" class="arena-stat">generation 0</span>
+      <span id="arena-best" class="arena-stat">champion: 0</span>
+      <span id="arena-avg" class="arena-stat">average: 0</span>
+      <button id="btn-modular" class="toggle-btn">modular body</button>
+    </div>
+    <div class="arena-row sliders">
+      <label>snacks <input type="range" id="w-food" min="0" max="5" step="0.5" value="3"><span id="w-food-val">3</span></label>
+      <label>danger <input type="range" id="w-hazard" min="-5" max="0" step="0.5" value="-2"><span id="w-hazard-val">-2</span></label>
+      <label>exploring <input type="range" id="w-explore" min="0" max="5" step="0.5" value="1"><span id="w-explore-val">1</span></label>
+      <label>moving <input type="range" id="w-activity" min="0" max="3" step="0.5" value="0.5"><span id="w-activity-val">0.5</span></label>
+    </div>
+    <div class="arena-row">
+      <button id="btn-save-best">save champion</button>
+      <select id="template-select">
+        <option value="">load a saved creature...</option>
+      </select>
+      <button id="btn-load-template">load</button>
+      <button id="btn-delete-template">delete</button>
+    </div>
+  </div>
+
+  <div id="narrative-panel" class="narrative-panel hidden">
+    <div class="narrative-header">
+      <span class="narrative-label">field notes</span>
+      <button id="btn-llm-toggle" class="toggle-btn" title="use local LLM for narration">ollama</button>
+    </div>
+    <p id="narrative-text" class="narrative-text">waiting for first generation...</p>
+  </div>
+
+  <canvas id="canvas"></canvas>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background: hsl(200, 80%, 60%)"></span> senses</div>
+    <div class="legend-item"><span class="legend-dot" style="background: hsl(30, 80%, 60%)"></span> needs</div>
+    <div class="legend-item"><span class="legend-dot" style="background: hsl(280, 80%, 60%)"></span> mood</div>
+    <div class="legend-item"><span class="legend-dot" style="background: hsl(0, 0%, 60%)"></span> thinking</div>
+    <div class="legend-item"><span class="legend-dot" style="background: hsl(120, 80%, 60%)"></span> movement</div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
